@@ -1,4 +1,4 @@
-# SR Flip-Flop with clear and preset
+## SR Flip-Flop with clear and preset 
 ![](https://i.ibb.co/JjtdbC8/SR.png)
 
 ## Truth Table 
