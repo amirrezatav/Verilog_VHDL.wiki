@@ -457,6 +457,7 @@ In a parallel case statement, case_expression matches to one and only one case_i
 
 Consider the following examples 2(a) & 2(b). Here, multiple case_items match sel = 3’b011/3’b101/3’b110/3’b111.
 
+![](https://2.bp.blogspot.com/-YwCfBMpcQWA/TfDXcFCAFPI/AAAAAAAAABI/DLvyJFg3Shc/s400/Parallel_case.png)
 
 Example 2(a) will simulate like a priority encoder where sel[2] has priority over sel[1] which has priority over sel[0]. Synthesis will also infer a priority encoder.
 
