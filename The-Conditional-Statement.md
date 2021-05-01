@@ -308,6 +308,9 @@ Special versions of the case statement allow the x ad z logic values to be used 
 
 ### Example- casex
 
+> ## Guideline: Do not use casex for synthesizable code
+
+
         module casex_example();
         reg [3:0] opcode;
         reg [1:0] a,b,c;
