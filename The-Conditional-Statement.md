@@ -467,4 +467,6 @@ Please note that sel[2] is MSB and sel[1] is LSB.
 
 Example 2(b) will also simulate like a priority encoder because “// synopsys …” directive will be ignored. But synthesis tools recognize parallel_case directive and non-priority logic will be synthesized. This will cause functional mismatch between simulation and synthesis.
 
+
+
 > ### Please note that both full_case and parallel_case directives can also be used together. 
