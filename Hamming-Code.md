@@ -74,7 +74,32 @@ To find the redundant bit R8, we check for even parity. Since the total number o
 + Thus, the data transferred is:
 
 ![](https://s4.uupload.ir/files/photo_2021-05-23_22-53-14_ngli.jpg)
-
+```v
+module HmamingEncoder(
+       output reg[10:0] dout,
+    input wire[6:0] din
+);
+always @(din) begin
+    dout = MakeOddPatiryBit(din);
+    $display ("din : %b , dout : %b , redundant bit = %b" , din , dout , {dout[7],dout[3],dout[1],dout[0]});
+end
+function [10:0]MakeOddPatiryBit(input [6:0] data);
+    reg R8;
+    reg R4;
+    reg R2;
+    reg R1;
+    reg[10:0] tmp;
+    begin
+    tmp = {data[6:4] , R8 , data[3:1] ,R4 , data[0] , R2 , R1 };
+    R1 = tmp[10] ^ tmp[8] ^ tmp[6] ^ tmp[4] ^ tmp[2] ;
+    R2 = tmp[10] ^ tmp[9] ^ tmp[6] ^ tmp[5] ^ tmp[2] ;
+    R4 = tmp[6] ^ tmp[5] ^ tmp[4];
+    R8 = tmp[10] ^ tmp[9] ^ tmp[8];
+    MakeOddPatiryBit = {data[6:4] , R8 , data[3:1] ,R4 , data[0] , R2 , R1 };
+    end
+endfunction
+endmodule
+```
 ## Decoding a message in Hamming Code
 Once the receiver gets an incoming message, it performs recalculations to detect errors and correct them. The steps for recalculation are −
 
@@ -98,3 +123,6 @@ Parity bits are calculated based upon the data bits and the redundant bits using
 + c4 = parity(9-15 and so on)
 ### Step 4 − Error detection and correction
 The decimal equivalent of the parity bits binary values is calculated. If it is 0, there is no error. Otherwise, the decimal value gives the bit position which has error. For example, if c1c2c3c4 = 1001, it implies that the data bit at position 9, decimal equivalent of 1001, has error. The bit is flipped to get the correct message.
+
+## Verilog Implementation
+[See Code And Test](https://github.com/amirrezatav/Verilog_VHDL/tree/main/HammingCode)   
